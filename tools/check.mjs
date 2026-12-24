@@ -28,6 +28,17 @@ const plays = {
     const broken = await page.evaluate(() => [...document.querySelectorAll("#cars img")].filter((i) => !i.naturalWidth).length), names = await page.locator("#cars b").allTextContents();
     console.log("vehicles:", names.join(", "), "| pictures missing:", broken); if (broken) throw new Error("garage pictures missing");
   },
+  async tidemark(page) {
+    await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 }); await page.waitForTimeout(1500);
+    const pail = () => page.locator("#store").innerText(), rub = async (x, y) => { await page.mouse.move(x, y); await page.waitForTimeout(400); await page.mouse.down(); for (let i = 0; i < 20; i++) { await page.mouse.move(x + Math.sin(i / 2) * 40, y + i * 2); await page.waitForTimeout(90); } await page.mouse.up(); await page.waitForTimeout(500); };
+    const empty = await pail(); await page.keyboard.press("Digit1"); await rub(720, 420); const dug = await pail();
+    await page.keyboard.press("Digit2"); await rub(560, 330); const piled = await pail();
+    console.log("pail:", [empty, dug, piled].map((t) => t.replace(/\s+/g, " ")).join(" | ")); if (empty === dug || dug === piled) throw new Error("the sand does not answer the mouse");
+    await page.click("#send"); await page.waitForTimeout(14000); await page.screenshot({ path: `${shots}tidemark-tide.jpg`, type: "jpeg", quality: 85 });
+// a held tide moves straight on to the next one, a lost one shows a card
+    await page.waitForFunction(() => document.querySelector("#card").open || document.querySelectorAll("#tides .done").length === 1, null, { timeout: 45000 });
+    console.log("after the tide:", await page.evaluate(() => (document.querySelector("#card").open ? document.querySelector("#card h2").textContent : document.querySelector("#line").textContent)));
+  },
 };
 
 const browser = await chromium.launch({ channel: "chrome", headless: true, args: ["--enable-unsafe-webgpu", "--use-angle=metal", "--ignore-gpu-blocklist", "--enable-gpu", "--mute-audio"] });

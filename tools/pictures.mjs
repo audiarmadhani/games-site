@@ -1,5 +1,5 @@
-// node tools/pictures.mjs <steepside|ridgeline|sideways>   Clean front-page pictures without the on-screen display.
-// Steepside and Ridgeline need their dev servers, Sideways needs `node serve.mjs 5400 /games/`.
+// node tools/pictures.mjs <steepside|ridgeline|sideways|tidemark>   Clean front-page pictures without the on-screen display.
+// Steepside, Ridgeline and Tidemark need their dev servers, Sideways needs `node serve.mjs 5400 /games/`.
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(new URL("../../ridgeline/package.json", import.meta.url))("playwright-core");
@@ -20,6 +20,19 @@ try {
     await page.evaluate(() => document.querySelector("button.start").click()); await page.waitForTimeout(4500); await page.addStyleTag({ content: "#ui{display:none!important}" });
     await page.keyboard.down("KeyW");
     for (let n = 1; n <= 9; n++) { await page.waitForTimeout(450); await page.screenshot({ path: `${shots}pic-sideways-${track[0]}${n}.png` }); }
+  } else if (game === "tidemark") {
+    const { hands } = await import("../../tidemark/tools/hands.mjs"), { plans } = await import("../../tidemark/tools/plans.mjs");
+    await page.goto("http://localhost:5331/?dpr=1.5"); await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
+    await page.addStyleTag({ content: "#hud{display:none!important}" }); await page.evaluate(hands); await page.evaluate(plans);
+    await page.evaluate(async () => { const { game } = window.game; game.fresh(); await window.hands.play(12); await window.plans.castle(); game.phase = "won"; game.onward(); await window.hands.play(6); await window.plans.castle(); game.tide = 2; game.send(); });
+    for (const t of [14, 17, 20, 23]) {
+      await page.evaluate(async (t) => { while (window.game.game.t < t) await window.hands.play(6); }, t);
+      for (const [name, want] of Object.entries({ near: { x: 10.2, z: 8.4, far: 12, tilt: 0.6, turn: -0.4 }, wide: { x: 10.6, z: 8.6, far: 17, tilt: 0.7, turn: -0.4 } })) {
+        await page.evaluate(async (want) => { const g = window.game; Object.assign(g.view.want, want); g.view.snap(); g.view.update(0); for (let n = 0; n < 20; n++) g.show(1 / 30); g.draw(); await g.renderer.backend.device.queue.onSubmittedWorkDone(); g.draw(); }, want);
+        await page.waitForTimeout(60); await page.screenshot({ path: `${shots}pic-tidemark-${name}-${t}.png` });
+      }
+      console.log(t);
+    }
   } else {
     await page.goto("http://localhost:5317/?map=valley&car=wagon&dpr=1&chase=1"); await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
     await page.addStyleTag({ content: ".hud{display:none!important}" });

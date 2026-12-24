@@ -20,5 +20,12 @@
     "text": "Take it slow and find your way up to the fire lookout. Five maps, fifteen vehicles, a winch and no timer.",
     "controls": [["W A S D", "drive"], ["F", "winch"], ["M", "maps"]],
     "picture": "ridgeline.webp", "focus": "20% 72%", "dark": "#2b1c33", "button": "#ffc93f"
+  },
+  {
+    "id": "tidemark",
+    "title": "Tidemark",
+    "text": "Dig, pile and pat wet sand into walls that keep the sea off your flag. Five tides, each one rougher than the last.",
+    "controls": [["Mouse", "work the sand"], ["W A S D", "look around"]],
+    "picture": "tidemark.webp", "focus": "50% 45%", "dark": "#0d3442", "button": "#6fd6c6"
   }
 ]

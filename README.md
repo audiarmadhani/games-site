@@ -7,6 +7,7 @@ Snackpile, a static site with a front page and browser games: https://snackpile.
       steepside/
       ridgeline/
       sideways/
+      tidemark/
 
 Run `npm install` in each game once. Run it here too: it brings in wrangler, which uploads the site.
 
@@ -42,7 +43,9 @@ The build stops if a file is over 25 MiB, Cloudflare Pages' limit for one file.
     node serve.mjs 5400 /games/
     node tools/check.mjs steepside
 
-This starts the built game, drives it and fails on a missing file or a page error. A new game works with it as long as it sets `window.__ready`, which the starter does.
+This starts the built game, drives it and fails on a missing file or a page error. `node tools/live.mjs` compares `dist/` with the live site: before a deploy it lists what would change, after one it should list nothing.
+
+A new game works with it as long as it sets `window.__ready`, which the starter does.
 
 `node tools/page.mjs` takes pictures of the front page at several sizes and with up to eight games.
 
