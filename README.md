@@ -8,12 +8,13 @@ One static site with a front page and three browser games: Steepside, Ridgeline 
       ridgeline/
       sideways/
 
-Run `npm install` in each game once. This folder has no dependencies of its own.
+Run `npm install` in each game once. Run it here too: it brings in wrangler, which uploads the site.
 
     npm run build            # type-checks and builds all three games, then assembles dist/
     node build.mjs sideways  # rebuilds one game
     node build.mjs page      # copies only the front page
     npm run preview          # http://localhost:5400/
+    npm run deploy           # puts dist/ online with Cloudflare Pages; needs `npx wrangler login` once
 
 ## Adding a game
 
