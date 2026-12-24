@@ -7,7 +7,7 @@
     "new": "node new.mjs",
     "build": "node build.mjs",
     "preview": "node serve.mjs",
-    "deploy": "wrangler pages deploy dist --project-name three-hills --branch main"
+    "deploy": "wrangler pages deploy dist --project-name snackpile --branch main"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"

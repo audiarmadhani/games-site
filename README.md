@@ -1,6 +1,6 @@
 # games-site
 
-Three Hills, a static site with a front page and browser games: https://three-hills.pages.dev. The games live in their own repos, expected next to this folder:
+Snackpile, a static site with a front page and browser games: https://snackpile.pages.dev. The games live in their own repos, expected next to this folder:
 
     personal/
       games-site/
@@ -45,3 +45,9 @@ The build stops if a file is over 25 MiB, Cloudflare Pages' limit for one file.
 This starts the built game, drives it and fails on a missing file or a page error. A new game works with it as long as it sets `window.__ready`, which the starter does.
 
 `node tools/page.mjs` takes pictures of the front page at several sizes and with up to eight games.
+
+## The old address
+
+The site was first called Three Hills. `old-address/` sends three-hills.pages.dev to the new one. It only needs uploading again if the site moves:
+
+    npx wrangler pages deploy old-address --project-name three-hills --branch main
