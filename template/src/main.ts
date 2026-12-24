@@ -1,4 +1,4 @@
-import { BoxGeometry, Color, DirectionalLight, HemisphereLight, Mesh, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Scene, WebGLRenderer } from "three";
+import { BoxGeometry, Color, DirectionalLight, GridHelper, HemisphereLight, Mesh, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Scene, WebGLRenderer } from "three";
 import { readInput } from "./controls";
 
 const renderer = new WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -15,7 +15,9 @@ const ground = new Mesh(new PlaneGeometry(60, 60), new MeshStandardMaterial({ co
 ground.rotation.x = -Math.PI / 2;
 const box = new Mesh(new BoxGeometry(1, 1, 1), new MeshStandardMaterial({ color: 0xc4622f }));
 box.position.y = 0.5;
-scene.add(ground, box);
+const grid = new GridHelper(60, 30, 0x6f7662, 0x7b826b);
+grid.position.y = 0.01;
+scene.add(ground, grid, box);
 
 const camera = new PerspectiveCamera(45, 1, 0.1, 200);
 function resize() {

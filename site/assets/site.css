@@ -17,7 +17,7 @@ main { display: flex; flex-wrap: wrap; align-content: stretch; }
 .game::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 28%, color-mix(in srgb, var(--dark) 80%, transparent) 48%, var(--dark) 63%); }
 .about { position: relative; z-index: 1; padding: 1.75rem; line-height: 1.45; }
 .about p { max-width: 25rem; font-weight: 500; text-wrap: pretty; }
-h2 { font-size: clamp(2.6rem, 3.9vw, 4.2rem); font-stretch: 82%; letter-spacing: -0.01em; margin-bottom: 0.8rem; white-space: nowrap; transition: font-stretch 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+h2 { font-size: clamp(2.6rem, 3.9vw, 4.2rem); font-stretch: 82%; letter-spacing: -0.01em; margin-bottom: 0.8rem; text-wrap: balance; transition: font-stretch 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
 .about .keys { margin-top: 0.7rem; line-height: 1.9; } .keys span { white-space: nowrap; margin-right: 0.7rem; }
 kbd { font: inherit; font-weight: 700; font-size: 0.86em; padding: 0.12em 0.5em; border-radius: 4px; background: var(--light); color: var(--dark); }
 .about .go { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
