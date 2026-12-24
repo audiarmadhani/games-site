@@ -1,0 +1,10 @@
+{
+  "name": "games-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node serve.mjs"
+  }
+}

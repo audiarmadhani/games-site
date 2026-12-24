@@ -1,0 +1,14 @@
+/steepside/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/ridgeline/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/sideways/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/steepside/sky/*
+  Cache-Control: public, max-age=604800
+/steepside/riders/*
+  Cache-Control: public, max-age=86400
+/steepside/props/*
+  Cache-Control: public, max-age=86400
+/steepside/tex/*
+  Cache-Control: public, max-age=86400

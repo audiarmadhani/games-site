@@ -1,0 +1,5 @@
+[
+  { "id": "steepside", "leaveOut": ["sky/industrial_sunset_puresky_4k.hdr", "sky/industrial_sunset_puresky_1k.hdr", "sky/belfast_sunset_puresky_1k.hdr"] },
+  { "id": "ridgeline", "leaveOut": [] },
+  { "id": "sideways", "leaveOut": [] }
+]

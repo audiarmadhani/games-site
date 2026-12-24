@@ -1,0 +1,48 @@
+@font-face { font-family: "Anybody"; src: url("fonts/anybody-wide.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+
+:root { --ink: #231a2b; --amber: #f2ae4a; --light: #fff7ea; font-family: "Anybody", sans-serif; color: var(--ink); background: var(--amber); }
+* { box-sizing: border-box; margin: 0; }
+::selection { background: var(--ink); color: var(--amber); }
+body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
+h1, h2 { font-weight: 850; line-height: 0.95; }
+
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 2rem; padding: 1.1rem 1.75rem 1rem; font-weight: 550; line-height: 1.4; }
+h1 { font-size: 1.6rem; font-stretch: 130%; letter-spacing: -0.02em; }
+.touch { display: none; }
+
+main { display: grid; grid-template-columns: 1fr 1fr 1fr; min-height: 36rem; transition: grid-template-columns 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.game { position: relative; min-width: 0; overflow: hidden; display: flex; align-items: flex-end; color: var(--light); text-decoration: none; background: var(--deep); }
+.game img { position: absolute; inset: 0; width: 100%; height: 80%; object-fit: cover; object-position: var(--focus, 50%) 50%; }
+.game::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--deep) 78%, transparent) 38%, var(--deep) 66%); }
+.about { position: relative; z-index: 1; padding: 1.75rem; line-height: 1.45; }
+.about p { max-width: 25rem; font-weight: 500; }
+h2 { font-size: clamp(3rem, 5vw, 5.4rem); font-stretch: 82%; letter-spacing: -0.01em; margin-bottom: 0.9rem; white-space: nowrap; transition: font-stretch 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.about .keys { margin-top: 0.8rem; line-height: 1.9; }
+kbd { font: inherit; font-weight: 700; font-size: 0.86em; padding: 0.12em 0.5em; border-radius: 4px; background: var(--light); color: var(--deep); }
+.about .go { margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.go b { font-weight: 800; padding: 0.7rem 1.1rem 0.65rem; border-radius: 4px; background: var(--hot); color: var(--ink); transition: background 0.2s; }
+.game:is(:hover, :focus-visible) .go b { background: var(--light); }
+.game:focus-visible { outline: 4px solid var(--light); outline-offset: -8px; }
+.game:active .go b { transform: translateY(1px); }
+
+.steepside { --deep: #1c1a26; --hot: #f2ae4a; }
+.ridgeline { --focus: 66%; --deep: #2b1c33; --hot: #ffc93f; }
+.sideways { --deep: #17130f; --hot: #ff7350; }
+
+@media (min-width: 1000px) {
+  main:has(.steepside:is(:hover, :focus-visible)) { grid-template-columns: 1.75fr 1fr 1fr; }
+  main:has(.ridgeline:is(:hover, :focus-visible)) { grid-template-columns: 1fr 1.75fr 1fr; }
+  main:has(.sideways:is(:hover, :focus-visible)) { grid-template-columns: 1fr 1fr 1.75fr; }
+  main:has(.game:is(:hover, :focus-visible)) h2 { font-stretch: 70%; }
+  main .game:is(:hover, :focus-visible) h2 { font-stretch: 125%; }
+}
+@media (max-width: 999px) {
+  main { grid-template-columns: none; grid-auto-rows: minmax(30rem, 72svh); }
+  h2 { font-size: clamp(3rem, 14vw, 5.4rem); font-stretch: 90%; }
+  .about { padding: 1.4rem; } header { padding-inline: 1.4rem; }
+}
+@media (hover: none) and (pointer: coarse) { .touch { display: inline; font-weight: 750; } }
+@media (prefers-reduced-motion: reduce) { main, h2, .go b { transition: none; } }
+
+.lost header { align-content: center; min-height: 100svh; flex-direction: column; justify-content: center; }
+.lost h1 { font-size: clamp(2.4rem, 7vw, 5rem); } .lost a { color: inherit; }
