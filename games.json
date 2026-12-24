@@ -25,7 +25,7 @@
     "id": "tidemark",
     "title": "Tidemark",
     "text": "Dig, pile and pat wet sand into walls that keep the sea off your flag. Five tides, each one rougher than the last.",
-    "controls": [["Mouse", "work the sand"], ["W A S D", "look around"]],
+    "controls": [["Mouse", "build"], ["W A S D", "look around"]],
     "picture": "tidemark.webp", "focus": "50% 45%", "dark": "#0d3442", "button": "#6fd6c6"
   }
 ]
