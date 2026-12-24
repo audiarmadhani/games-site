@@ -1,12 +1,15 @@
 // node build.mjs [game ...]   Builds the games side by side and puts them with the front page in dist/, ready to upload.
-// With names, only those games are rebuilt; the rest of dist/ is kept. "page" copies just the front page.
+// With names, only those games are rebuilt; the rest of dist/ is kept. "page" remakes just the front page.
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { problems, render } from "./page.mjs";
 
 const here = fileURLToPath(new URL(".", import.meta.url)), out = join(here, "dist"), LIMIT = 25 * 1024 * 1024;
 const all = JSON.parse(readFileSync(join(here, "games.json"), "utf8")), pageOnly = process.argv[2] === "page", wanted = pageOnly ? [] : process.argv.slice(2);
+const wrong = problems(all, join(here, "site/assets"));
+if (wrong.length) { console.error("games.json\n  " + wrong.join("\n  ")); process.exit(1); }
 const unknown = wanted.filter((w) => !all.some((g) => g.id === w));
 if (unknown.length) { console.error("No such game:", unknown.join(", ")); process.exit(1); }
 const games = pageOnly ? [] : wanted.length ? all.filter((g) => wanted.includes(g.id)) : all;
@@ -20,7 +23,7 @@ const run = (cwd, bin, args) => new Promise((done, fail) => {
 const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]));
 
 mkdirSync(out, { recursive: true });
-const results = await Promise.allSettled(games.map(async ({ id, leaveOut }) => {
+const results = await Promise.allSettled(games.map(async ({ id, leaveOut = [] }) => {
   const cwd = join(here, "..", id), to = join(out, id);
   // A relative base lets the game run from any folder of any host.
   await Promise.all([run(cwd, "tsc", ["--noEmit"]), run(cwd, "vite", ["build", "--base=./", `--outDir=${to}`, "--emptyOutDir", "--logLevel=warn"])]);
@@ -32,11 +35,12 @@ if (failed.length) { for (const f of failed) console.error(f.reason.message); pr
 for (const e of readdirSync(out)) if (!all.some((g) => g.id === e)) rmSync(join(out, e), { recursive: true });
 cpSync(join(here, "site"), out, { recursive: true });
 
-for (const { id } of all) {
-  const dir = join(out, id);
-  if (!existsSync(dir)) { console.log(`${id}: not built yet`); continue; }
-  console.log(`${id}: ${(files(dir).reduce((n, f) => n + statSync(f).size, 0) / 1e6).toFixed(1)} MB`);
-}
+const bytes = Object.fromEntries(all.map(({ id }) => [id, existsSync(join(out, id)) ? files(join(out, id)).reduce((n, f) => n + statSync(f).size, 0) : 0]));
+for (const { id } of all) console.log(bytes[id] ? `${id}: ${(bytes[id] / 1e6).toFixed(1)} MB` : `${id}: not built yet, so it is left off the page`);
+writeFileSync(join(out, "index.html"), render(readFileSync(join(here, "site/index.html"), "utf8"), all.filter((g) => bytes[g.id]), bytes));
+// Vite puts a fingerprint in these file names, so browsers may keep them for good.
+writeFileSync(join(out, "_headers"), all.map((g) => `/${g.id}/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`).join("") + readFileSync(join(here, "site/_headers"), "utf8"));
+
 const big = files(out).filter((f) => statSync(f).size > LIMIT);
 if (big.length) { console.error("Over Cloudflare's 25 MiB per-file limit:", big.map((f) => relative(out, f)).join(", ")); process.exit(1); }
 console.log(`${files(out).length} files in dist/`);

@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "new": "node new.mjs",
     "build": "node build.mjs",
     "preview": "node serve.mjs",
     "deploy": "wrangler pages deploy dist --project-name three-hills --branch main"

@@ -10,39 +10,40 @@ header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
 h1 { font-size: 1.6rem; font-stretch: 130%; letter-spacing: -0.02em; }
 .touch { display: none; }
 
-main { display: grid; grid-template-columns: 1fr 1fr 1fr; min-height: 36rem; transition: grid-template-columns 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-.game { position: relative; min-width: 0; overflow: hidden; display: flex; align-items: flex-end; color: var(--light); text-decoration: none; background: var(--deep); }
-.game img { position: absolute; inset: 0; width: 100%; height: 80%; object-fit: cover; object-position: var(--focus, 50%) 50%; }
-.game::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--deep) 78%, transparent) 38%, var(--deep) 66%); }
+/* The first game fills a row of its own. The rest share rows, and a short last row stretches to fill the width. */
+main { display: flex; flex-wrap: wrap; align-content: stretch; }
+.game { position: relative; flex: 1 1 26rem; min-width: 0; min-height: 31rem; overflow: hidden; display: flex; align-items: flex-end; color: var(--light); text-decoration: none; background: var(--dark); transition: flex-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.game img { position: absolute; left: 0; top: 0; width: 100%; height: 64%; object-fit: cover; object-position: var(--focus); }
+.game::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 28%, color-mix(in srgb, var(--dark) 80%, transparent) 48%, var(--dark) 63%); }
 .about { position: relative; z-index: 1; padding: 1.75rem; line-height: 1.45; }
-.about p { max-width: 25rem; font-weight: 500; }
-h2 { font-size: clamp(3rem, 5vw, 5.4rem); font-stretch: 82%; letter-spacing: -0.01em; margin-bottom: 0.9rem; white-space: nowrap; transition: font-stretch 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-.about .keys { margin-top: 0.8rem; line-height: 1.9; }
-kbd { font: inherit; font-weight: 700; font-size: 0.86em; padding: 0.12em 0.5em; border-radius: 4px; background: var(--light); color: var(--deep); }
-.about .go { margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
-.go b { font-weight: 800; padding: 0.7rem 1.1rem 0.65rem; border-radius: 4px; background: var(--hot); color: var(--ink); transition: background 0.2s; }
+.about p { max-width: 25rem; font-weight: 500; text-wrap: pretty; }
+h2 { font-size: clamp(2.6rem, 3.9vw, 4.2rem); font-stretch: 82%; letter-spacing: -0.01em; margin-bottom: 0.8rem; white-space: nowrap; transition: font-stretch 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.about .keys { margin-top: 0.7rem; line-height: 1.9; } .keys span { white-space: nowrap; margin-right: 0.7rem; }
+kbd { font: inherit; font-weight: 700; font-size: 0.86em; padding: 0.12em 0.5em; border-radius: 4px; background: var(--light); color: var(--dark); }
+.about .go { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.go b { font-weight: 800; padding: 0.7rem 1.1rem 0.65rem; border-radius: 4px; background: var(--button); color: var(--ink); transition: background 0.2s; }
 .game:is(:hover, :focus-visible) .go b { background: var(--light); }
 .game:focus-visible { outline: 4px solid var(--light); outline-offset: -8px; }
 .game:active .go b { transform: translateY(1px); }
 
-.steepside { --deep: #1c1a26; --hot: #f2ae4a; }
-.ridgeline { --focus: 66%; --deep: #2b1c33; --hot: #ffc93f; }
-.sideways { --deep: #17130f; --hot: #ff7350; }
+.first { flex-basis: 100%; min-height: max(31rem, 62svh); }
+.first img { left: 30%; width: 70%; height: 100%; }
+.first::after { background: linear-gradient(90deg, var(--dark) 30.5%, color-mix(in srgb, var(--dark) 55%, transparent) 43%, transparent 60%); }
+.first h2 { font-size: clamp(3.4rem, 8vw, 7.5rem); font-stretch: 100%; }
+.first .about { padding-bottom: 2.25rem; } .first .about p { font-size: 1.1rem; max-width: 28rem; }
 
-@media (min-width: 1000px) {
-  main:has(.steepside:is(:hover, :focus-visible)) { grid-template-columns: 1.75fr 1fr 1fr; }
-  main:has(.ridgeline:is(:hover, :focus-visible)) { grid-template-columns: 1fr 1.75fr 1fr; }
-  main:has(.sideways:is(:hover, :focus-visible)) { grid-template-columns: 1fr 1fr 1.75fr; }
-  main:has(.game:is(:hover, :focus-visible)) h2 { font-stretch: 70%; }
-  main .game:is(:hover, :focus-visible) h2 { font-stretch: 125%; }
+@media (hover: hover) and (min-width: 900px) {
+  .game:is(:hover, :focus-visible) { flex-grow: 1.35; }
+  .game:is(:hover, :focus-visible) h2 { font-stretch: 118%; }
 }
-@media (max-width: 999px) {
-  main { grid-template-columns: none; grid-auto-rows: minmax(30rem, 72svh); }
-  h2 { font-size: clamp(3rem, 14vw, 5.4rem); font-stretch: 90%; }
+@media (max-width: 899px) {
+  .game { flex-basis: 100%; min-height: 30rem; }
+  .first { min-height: 37rem; } .first img { left: 0; width: 100%; height: 64%; }
+  .first::after { background: linear-gradient(transparent 28%, color-mix(in srgb, var(--dark) 80%, transparent) 48%, var(--dark) 63%); }
   .about { padding: 1.4rem; } header { padding-inline: 1.4rem; }
 }
 @media (hover: none) and (pointer: coarse) { .touch { display: inline; font-weight: 750; } }
-@media (prefers-reduced-motion: reduce) { main, h2, .go b { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .game, h2, .go b { transition: none; } }
 
 .lost header { align-content: center; min-height: 100svh; flex-direction: column; justify-content: center; }
 .lost h1 { font-size: clamp(2.4rem, 7vw, 5rem); } .lost a { color: inherit; }

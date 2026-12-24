@@ -1,6 +1,6 @@
 # games-site
 
-One static site with a front page and three browser games: Steepside, Ridgeline and Sideways. The games live in their own repos, expected next to this folder:
+Three Hills, a static site with a front page and browser games: https://three-hills.pages.dev. The games live in their own repos, expected next to this folder:
 
     personal/
       games-site/
@@ -10,17 +10,30 @@ One static site with a front page and three browser games: Steepside, Ridgeline 
 
 Run `npm install` in each game once. Run it here too: it brings in wrangler, which uploads the site.
 
-    npm run build            # type-checks and builds all three games, then assembles dist/
+    npm run build            # type-checks and builds every game, then assembles dist/
     node build.mjs sideways  # rebuilds one game
-    node build.mjs page      # copies only the front page
+    node build.mjs page      # remakes only the front page
     npm run preview          # http://localhost:5400/
     npm run deploy           # puts dist/ online with Cloudflare Pages; needs `npx wrangler login` once
 
 ## Adding a game
 
-1. Add it to `games.json`. `leaveOut` lists built files the game never loads.
-2. Load its files through `import.meta.env.BASE_URL`, because it runs from a subfolder.
-3. Add a panel to `site/index.html` and a picture to `site/assets/`.
+    npm run new -- my-game "My Game"
+
+This makes `../my-game` from `template/`: three.js, TypeScript, keyboard and gamepad input, and saving. Load files from its `public/` folder through `asset()`, because the game runs from a subfolder on the site.
+
+When it is ready for the site:
+
+1. Put a picture about 1920 pixels wide in `site/assets/`.
+2. Add the game to `games.json`. `npm run new` prints an entry to start from.
+3. Run `npm run build`, then `npm run deploy`.
+
+In `games.json`:
+
+- The first game on the list gets the big spot.
+- `focus` is the part of the picture to keep in view, across and down.
+- `dark` is the colour behind the text, `button` the colour of the Play button.
+- `leaveOut` lists built files the game never loads.
 
 The build stops if a file is over 25 MiB, Cloudflare Pages' limit for one file.
 
@@ -29,4 +42,6 @@ The build stops if a file is over 25 MiB, Cloudflare Pages' limit for one file.
     node serve.mjs 5400 /games/
     node tools/check.mjs steepside
 
-This starts the built game, drives it and fails on a missing file or a page error.
+This starts the built game, drives it and fails on a missing file or a page error. A new game works with it as long as it sets `window.__ready`, which the starter does.
+
+`node tools/page.mjs` takes pictures of the front page at several sizes and with up to eight games.

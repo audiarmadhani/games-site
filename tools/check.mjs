@@ -7,6 +7,10 @@ const [game, base = "http://localhost:5400/games/"] = process.argv.slice(2), sho
 
 const hold = async (page, key, ms) => { await page.keyboard.down(key); await page.waitForTimeout(ms); await page.keyboard.up(key); };
 const plays = {
+  /** Any game that sets window.__ready once it runs, as the starter does. */
+  async any(page) {
+    await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 }); await hold(page, "KeyW", 1500); await hold(page, "KeyD", 700);
+  },
   async sideways(page) {
     await page.waitForSelector("button.start", { timeout: 40000 }); await page.waitForTimeout(1500);
     await page.evaluate(() => document.querySelector("button.start").click()); // a real click waits for a quiet page, which a busy Mac never gives it
@@ -35,7 +39,7 @@ try {
   page.on("requestfailed", (r) => bad.push(`failed ${r.url()}`));
   page.on("pageerror", (e) => bad.push(`error ${e.message}`));
   page.on("console", (m) => { if (m.type() === "error" && !/favicon/.test(m.location().url)) bad.push(`console ${m.text().slice(0, 300)}`); });
-  const t = Date.now(); await page.goto(`${base}${game}/`); await plays[game](page);
+  const t = Date.now(); await page.goto(`${base}${game}/`); await (plays[game] ?? plays.any)(page);
   await page.screenshot({ path: `${shots}${game}.jpg`, type: "jpeg", quality: 85 });
   console.log(game, bad.length ? "PROBLEMS" : "ok", `${((Date.now() - t) / 1000).toFixed(0)}s`);
 } catch (e) { bad.push(String(e).slice(0, 400)); } finally { clearTimeout(stop); await browser.close(); }
