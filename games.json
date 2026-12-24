@@ -1,5 +1,12 @@
 [
   {
+    "id": "sideways",
+    "title": "Sideways",
+    "text": "Drift a small, loud car around corners that are all ninety degrees. Race, chase your ghost or outrun the police.",
+    "controls": [["W A S D", "drive"], ["Space", "handbrake"]],
+    "picture": "sideways.webp", "focus": "50% 45%", "dark": "#17130f", "button": "#ff7350"
+  },
+  {
     "id": "steepside",
     "title": "Steepside",
     "text": "Race four rivals on skateboards, down through a wet hill city at sundown. Land tricks to fill your boost.",
@@ -13,12 +20,5 @@
     "text": "Take it slow and find your way up to the fire lookout. Five maps, fifteen vehicles, a winch and no timer.",
     "controls": [["W A S D", "drive"], ["F", "winch"], ["M", "maps"]],
     "picture": "ridgeline.webp", "focus": "20% 72%", "dark": "#2b1c33", "button": "#ffc93f"
-  },
-  {
-    "id": "sideways",
-    "title": "Sideways",
-    "text": "Drift a small, loud car around corners that are all ninety degrees. Race, chase your ghost or outrun the police.",
-    "controls": [["W A S D", "drive"], ["Space", "handbrake"]],
-    "picture": "sideways.webp", "focus": "50% 54%", "dark": "#17130f", "button": "#ff7350"
   }
 ]

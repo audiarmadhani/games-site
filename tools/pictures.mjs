@@ -7,7 +7,7 @@ const [game] = process.argv.slice(2), shots = fileURLToPath(new URL("../shots/",
 const browser = await chromium.launch({ channel: "chrome", headless: true, args: ["--enable-unsafe-webgpu", "--use-angle=metal", "--ignore-gpu-blocklist", "--enable-gpu", "--mute-audio"] });
 const stop = setTimeout(() => { console.log("TIMEOUT"); browser.close().finally(() => process.exit(1)); }, 100000);
 try {
-  const page = await browser.newPage({ viewport: game === "sideways" ? { width: 1600, height: 900 } : { width: 1920, height: 1080 } }); page.on("pageerror", (e) => console.log(e.message));
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } }); page.on("pageerror", (e) => console.log(e.message));
   if (game === "steepside") {
     await page.goto("http://localhost:5341/?debug&still&auto&seed=1"); await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
     await page.addStyleTag({ content: "#hud{display:none!important}" });
@@ -15,9 +15,11 @@ try {
     for (const s of [24, 51, 80]) { await page.evaluate((d) => { const g = window.__g; g.skip(d - 0.6); for (let i = 0; i < 36; i++) g.tickAll(1 / 60); }, s - at); at = s; await page.screenshot({ path: `${shots}pic-steepside-${s}.png` }); console.log(s); }
   } else if (game === "sideways") {
     await page.goto("http://localhost:5400/games/sideways/"); await page.waitForSelector("button.start", { timeout: 40000 }); await page.waitForTimeout(1500);
-    await page.evaluate(() => [...document.querySelectorAll("button")].find((b) => /Maple Ridge/.test(b.textContent))?.click()); await page.waitForTimeout(3000);
-    await page.evaluate(() => document.querySelector("button.start").click()); await page.waitForTimeout(5000); await page.addStyleTag({ content: "#ui{display:none!important}" });
-    await page.keyboard.down("KeyW"); for (const n of [1, 2, 3, 4, 5]) { await page.waitForTimeout(1300); await page.screenshot({ path: `${shots}pic-sideways-${n}.png` }); }
+    const track = process.argv[3] ?? "Maple Ridge";
+    await page.evaluate((t) => [...document.querySelectorAll("button")].find((b) => b.textContent.includes(t))?.click(), track); await page.waitForTimeout(2500);
+    await page.evaluate(() => document.querySelector("button.start").click()); await page.waitForTimeout(4500); await page.addStyleTag({ content: "#ui{display:none!important}" });
+    await page.keyboard.down("KeyW");
+    for (let n = 1; n <= 9; n++) { await page.waitForTimeout(450); await page.screenshot({ path: `${shots}pic-sideways-${track[0]}${n}.png` }); }
   } else {
     await page.goto("http://localhost:5317/?map=valley&car=wagon&dpr=1&chase=1"); await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
     await page.addStyleTag({ content: ".hud{display:none!important}" });
