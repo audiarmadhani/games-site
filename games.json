@@ -9,10 +9,10 @@
   {
     "id": "steepside",
     "title": "Steepside",
-    "text": "Race four rivals on skateboards, down through a wet hill city at sundown. Land tricks to fill your boost.",
+    "text": "Race four rivals on skateboards down four hills, from a wet harbour city to a snowy mountain pass. Land tricks to fill your boost.",
     "controls": [["A D", "steer"], ["W", "crouch"], ["Space", "jump"]],
     "picture": "steepside.webp", "focus": "50% 80%", "dark": "#1c1a26", "button": "#f2ae4a",
-    "leaveOut": ["sky/industrial_sunset_puresky_4k.hdr", "sky/industrial_sunset_puresky_1k.hdr", "sky/belfast_sunset_puresky_1k.hdr"]
+    "leaveOut": ["sky/industrial_sunset_puresky_1k.hdr", "sky/industrial_sunset_puresky_1k.webp"]
   },
   {
     "id": "ridgeline",
@@ -24,7 +24,7 @@
   {
     "id": "tidemark",
     "title": "Tidemark",
-    "text": "Dig, pile and pat wet sand into walls that keep the sea off your flag. Five tides, each one rougher than the last.",
+    "text": "Dig, pile and pat wet sand into walls that keep the sea off your flag. Six beaches, five tides on each.",
     "controls": [["Mouse", "build"], ["W A S D", "look around"]],
     "picture": "tidemark.webp", "focus": "50% 45%", "dark": "#0d3442", "button": "#6fd6c6"
   }
