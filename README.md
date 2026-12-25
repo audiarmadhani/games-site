@@ -38,6 +38,14 @@ In `games.json`:
 
 The build stops if a file is over 25 MiB, Cloudflare Pages' limit for one file.
 
+## Online races in Sideways
+
+`functions/sideways/api/` passes requests on to `sideways-rooms`, the race server in `../sideways/server`. It is a Worker of its own on the free plan. `wrangler.jsonc` connects the two.
+
+- When the messages between game and server change, run `npm run server:deploy` in `../sideways` first, then build and deploy the site.
+- `node ../sideways/server/check.mjs https://snackpile.pages.dev/sideways/api/` checks the live one.
+- `npm run preview` has no race server, so online races don't work there.
+
 ## Checking
 
     node serve.mjs 5400 /games/

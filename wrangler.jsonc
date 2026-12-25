@@ -1,0 +1,7 @@
+// Settings of the Cloudflare Pages project. Deploy ../sideways/server first: this refers to it.
+{
+  "name": "snackpile",
+  "pages_build_output_dir": "dist",
+  "compatibility_date": "2026-12-01",
+  "services": [{ "binding": "SIDEWAYS_ROOMS", "service": "sideways-rooms" }]
+}
