@@ -2,7 +2,7 @@
 
 Snackpile, a static site with a front page and browser games: https://snackpile.pages.dev. The games live in their own repos, expected next to this folder:
 
-    personal/
+    games/
       games-site/
       steepside/
       ridgeline/
